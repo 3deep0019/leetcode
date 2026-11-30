@@ -3,24 +3,31 @@
  * @return {number}
  */
 var trap = function(height) {
-    const n = height.length; maxL = new Array(n).fill(0), maxR = new Array(n).fill(0);
-    let total = 0;
+    if(!height || height.length < 3) return 0;
 
-    maxL[0] = height[0];
-    maxR[n - 1] = height[n - 1];
+    let left = 0;
+    let right = height.length-1;
+    let leftMax = 0;
+    let rightMax = 0;
+    let totalWater = 0;
 
-    for(let i = 1;i<n-1;i++){
-        maxL[i] = Math.max(height[i], maxL[i-1])
+    //Process bar using two pointers
+    while(left<right){
+        if(height[left] < height[right]){
+            if(height[left]>= leftMax){
+                leftMax = height[left];
+            } else {
+                totalWater += leftMax - height[left];
+            }
+            left++;
+        } else {
+            if(height[right] >= rightMax){
+                rightMax = height[right];
+            } else {
+                totalWater += rightMax - height[right];
+            }
+            right--;
+        }
     }
-
-    for(let i = n - 2;i>=0;i--){
-        maxR[i] = Math.max(height[i], maxR[i+1])
-    }
-
-    for(let i = 0;i<n-1;i++){
-        total += Math.max(0, (Math.min(maxL[i],maxR[i]) - height[i]))
-    }
-
-    return total
-
+  return totalWater;
 };

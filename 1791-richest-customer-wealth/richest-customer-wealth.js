@@ -3,15 +3,14 @@
  * @return {number}
  */
 var maximumWealth = function(accounts) {
-    let max = 0;
-    for(let i =0;i<accounts.length;i++){
+    let maxWealth = -Infinity;
+    for(let i=0;i<accounts.length;i++){
         let sum = 0;
-        for(let j = 0; j<accounts[i].length;j++){
-            sum+=accounts[i][j]
+        for(let j=0;j<accounts[i].length;j++){
+            sum+=accounts[i][j];
         }
-        if(sum>max){
-            max = sum
-        }
+        maxWealth = Math.max(sum, maxWealth)
     }
-    return max
+
+    return maxWealth;
 };

@@ -4,11 +4,10 @@
  * @return {number[]}
  */
 var shuffle = function(nums, n) {
-    const newArr = [];
-    for(let i=0;i<nums.length/2;i++){
-        newArr.push(nums[i]);
-        newArr.push(nums[i+n]);
+    const result = []
+    for(let i = 0; i<n; i++){
+      result.push(nums[i]);
+      result.push(nums[i+n]);
     }
-
-    return newArr
+    return result;
 };
